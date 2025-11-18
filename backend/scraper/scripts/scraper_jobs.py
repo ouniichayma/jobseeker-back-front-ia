@@ -21,21 +21,19 @@ BASE_WAIT = 15
 OUTPUT_DIR = Path("data/offres_brutes")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
+
 def make_driver():
-    options = webdriver.ChromeOptions()
-    if HEADLESS:
-        options.add_argument("--headless=new")
+    from selenium.webdriver.chrome.options import Options
+    options = Options()
+    options.add_argument("--headless=new")  # optional
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1366,768")
-    options.add_argument(
-        "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-    )
-    options.add_experimental_option("excludeSwitches", ["enable-automation"])
-    options.add_experimental_option('useAutomationExtension', False)
-
-    # ⚙️ utilisation du chemin local
-    service = Service(DRIVER_PATH)
+    
+    # automatically download correct chromedriver
+    service = Service(ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service, options=options)
     driver.execute_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
     return driver

@@ -13,7 +13,7 @@ class JobSeekerManager(BaseUserManager):
             raise ValueError('L’utilisateur doit avoir un email')
         email = self.normalize_email(email)
         user = self.model(email=email, **extra_fields)
-        user.set_password(password)  # Hashage sécurisé du mot de passe
+        user.set_password(password)  
         user.save(using=self._db)
         return user
 

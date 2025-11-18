@@ -12,5 +12,6 @@ scikit-learn
 PyPDF2
 tqdm
 selenium
+webdriver-manager
 
 #python -m spacy download fr_core_news_sm

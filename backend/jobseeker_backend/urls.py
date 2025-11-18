@@ -26,8 +26,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/accounts/', include('accounts.urls')), 
     path('activate/<uidb64>/<token>/', activate_user_view, name='activate'),
-path('api/scraper/', include('scraper.urls')),
+    path('api/scraper/', include('scraper.urls')),
     path("api/matching/", ResumeMatchingAPI.as_view(), name="resume_matching"),
+
+     path("api/coverletter/", include("coverletter.urls")),
 
 
 ]

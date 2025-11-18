@@ -50,6 +50,9 @@ INSTALLED_APPS = [
     # Mon app
     'accounts',
     'scraper',  
+    "coverletter",
+    'jobseeker_backend.matching',
+
 
 ]
 
@@ -112,6 +115,9 @@ DATABASES = {
         'PORT': '5432',
     }
 }
+
+
+
 
 
 
